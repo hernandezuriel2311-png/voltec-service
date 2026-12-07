@@ -1,0 +1,5 @@
+c = open("app_flet.py").read()
+c = c.replace('getattr(x, "key", "") != "anexo_panel"', 'not str(getattr(x, "key", "")).startswith("anexo_")')
+c = c.replace('key="anexo_panel"', 'key=f"anexo_{tit_ax}"')
+open("app_flet.py", "w").write(c)
+print("KEYS UNICOS CORREGIDOS OK")

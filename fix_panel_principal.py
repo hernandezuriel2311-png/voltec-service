@@ -1,0 +1,12 @@
+for fn in ("app_flet.py", "subpanel.py"):
+    c = open(fn).read()
+    c = c.replace("SUBPANEL Y CAÍDA DE TENSIÓN", "ACOMETIDA Y CAÍDA DE TENSIÓN")
+    c = c.replace("RESULTADO SUBPANEL Y CAÍDA DE TENSIÓN", "RESULTADO PANEL PRINCIPAL Y CAÍDA")
+    c = c.replace("Distancia al subpanel (metros)", "Distancia al panel principal (metros)")
+    c = c.replace("Carga total del subpanel", "Carga total del panel principal")
+    c = c.replace("Calcular Subpanel y Caída", "Calcular Panel y Caída")
+    c = c.replace("Sistema Subpanel:", "Sistema Panel Principal:")
+    c = c.replace("Breaker alimentador en panel principal:", "Protección general de acometida:")
+    c = c.replace("en el subpanel.", "en el panel principal.")
+    open(fn, "w").write(c)
+print("TEXTOS ACTUALIZADOS A PANEL PRINCIPAL OK")

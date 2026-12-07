@@ -1,0 +1,5 @@
+c = open("app_flet.py").read()
+c = c.replace("        drawer.open = False\n        page.update()", "        page.close_drawer()\n        page.update()")
+c = c.replace("    def abrir_drawer(_e=None):\n        drawer.open = True\n        page.update()", "    def abrir_drawer(_e=None):\n        page.show_drawer()")
+open("app_flet.py", "w").write(c)
+print("SHOW_DRAWER ACTIVADO OK")

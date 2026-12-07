@@ -1,0 +1,15 @@
+[project]
+name = "voltec-service"
+version = "1.0.0"
+description = "Voltec Service - Ingenieria y Calculos Electricos"
+requires-python = ">=3.10"
+dependencies = [
+    "flet",
+    "fpdf2",
+]
+
+[tool.flet]
+org = "com.voltecservice"
+product = "Voltec Service"
+company = "Voltec Service"
+copyright = "Copyright (C) 2026 Voltec Service"

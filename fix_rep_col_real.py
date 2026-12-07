@@ -1,0 +1,5 @@
+c = open("app_flet.py").read()
+c = c.replace("rep_col.controls", "v_rep.controls[0].controls")
+c = c.replace("        try: page.scroll_to(offset=9999, duration=300)\n        except Exception: pass\n", "")
+open("app_flet.py", "w").write(c)
+print("ANEXO A V_REP LISTO OK")

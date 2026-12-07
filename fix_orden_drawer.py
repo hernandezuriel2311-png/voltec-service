@@ -1,0 +1,5 @@
+c = open("app_flet.py").read()
+c = c.replace("    render_menu()\n\n    overlay_drawer =", "    overlay_drawer =")
+c = c.replace("    barra_sup = ft.Row([", "    render_menu()\n\n    barra_sup = ft.Row([")
+open("app_flet.py", "w").write(c)
+print("ORDEN DRAWER CORREGIDO OK")
