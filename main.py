@@ -123,8 +123,8 @@ def main(page: ft.Page):
         for tit_ax, lns_ax in [("5. ACOMETIDA Y CAÍDA DE TENSIÓN", ult_acometida_lns), ("6. SISTEMA DE PUESTA A TIERRA", ult_tierra_lns)]:
             if lns_ax:
                 v_rep.controls.append(ft.Card(key=f"anexo_{tit_ax}", content=ft.Container(padding=12, content=ft.Column([
-                    ft.Text(tit_ax, weight=ft.FontWeight.BOLD, size=14, color="#1E3A8A"),
-                    *[ft.Text(x, size=13, color="#0F172A") for x in lns_ax]
+                    ft.Text(tit_ax, weight=ft.FontWeight.BOLD, size=14, color="#60A5FA"),
+                    *[ft.Text(x, size=13, color="#F1F5F9") for x in lns_ax]
                 ], spacing=4))))
         ver_rep()
     def pdf_click(_e=None):
@@ -160,7 +160,7 @@ def main(page: ft.Page):
         if not ok:
             aviso("Error PDF", det); return
         import shutil
-        shutil.copy2(str(ruta), "assets/presupuesto_voltec.pdf")
+        _ast = Path(__file__).resolve().parent / "assets"; _ast.mkdir(parents=True, exist_ok=True); shutil.copy2(str(ruta), str(_ast / "presupuesto_voltec.pdf"))
         page.run_task(ft.UrlLauncher().launch_url, "/presupuesto_voltec.pdf")
 
     lista_hist_col = ft.Column(spacing=8)
@@ -194,8 +194,8 @@ def main(page: ft.Page):
             iid = it["id"]
             d_copia = dict(it["datos"])
             card = ft.Card(content=ft.Container(padding=10, content=ft.Column([
-                ft.Text(f"{it['cliente']} — ${it['total']:,.2f}", weight=ft.FontWeight.W_900, size=15, color="#0F172A"),
-                ft.Text(f"Fecha: {it['fecha']} | {it['datos'].get('voltaje', '120')}V", size=12, color="#334155"),
+                ft.Text(f"{it['cliente']} — ${it['total']:,.2f}", weight=ft.FontWeight.W_900, size=15, color="#F1F5F9"),
+                ft.Text(f"Fecha: {it['fecha']} | {it['datos'].get('voltaje', '120')}V", size=12, color="#CBD5E1"),
                 ft.Row([
                     ft.Button("Ver", on_click=lambda _e, dc=d_copia: cargar_item_hist(dc, True, iid), expand=2, style=ft.ButtonStyle(padding=ft.Padding(4,0,4,0))),
                     ft.Button("Modificar", on_click=lambda _e, dc=d_copia: cargar_item_hist(dc, False, iid), expand=3, style=ft.ButtonStyle(padding=ft.Padding(4,0,4,0))),
@@ -210,7 +210,7 @@ def main(page: ft.Page):
         import os, glob, datetime
         pdfs_guardados_col.controls = []
         rutas = sorted(
-            glob.glob("/sdcard/Download/Voltec_Service/*.pdf") + glob.glob("/sdcard/Download/*Voltec*.pdf") + glob.glob("reportes_pdf/*.pdf"),
+            glob.glob("/sdcard/Download/Voltec_Service/*.pdf") + glob.glob("/sdcard/Download/*Voltec*.pdf") + glob.glob(str(Path(__file__).resolve().parent / "reportes_pdf" / "*.pdf")),
             key=os.path.getmtime,
             reverse=True
         )
@@ -224,8 +224,8 @@ def main(page: ft.Page):
                 ft.Card(content=ft.Container(padding=10, content=ft.Row([
                     ft.Icon(ft.Icons.PICTURE_AS_PDF, color="#DC2626", size=24),
                     ft.Column([
-                        ft.Text(nom, weight=ft.FontWeight.BOLD, size=13, color="#0F172A"),
-                        ft.Text(f"Guardado: {f_mod}", size=11, color="#475569"),
+                        ft.Text(nom, weight=ft.FontWeight.BOLD, size=13, color="#F1F5F9"),
+                        ft.Text(f"Guardado: {f_mod}", size=11, color="#CBD5E1"),
                     ], expand=True, spacing=2),
                     ft.Button("Abrir", on_click=lambda _e, p=r: page.launch_url(f"file://{p}")),
                 ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN)))
@@ -351,8 +351,8 @@ def main(page: ft.Page):
         ult_acometida_lns[:] = lns
         sp_res_col.controls = [
             ft.Card(content=ft.Container(padding=12, content=ft.Column([
-                ft.Text("RESULTADO ACOMETIDA Y CAÍDA DE TENSIÓN", weight=ft.FontWeight.BOLD, size=14, color="#1E3A8A"),
-                *[ft.Text(x, size=13, color="#0F172A") for x in lns]
+                ft.Text("RESULTADO ACOMETIDA Y CAÍDA DE TENSIÓN", weight=ft.FontWeight.BOLD, size=14, color="#60A5FA"),
+                *[ft.Text(x, size=13, color="#F1F5F9") for x in lns]
             ], spacing=5)))
         ]
         page.update()
@@ -378,8 +378,8 @@ def main(page: ft.Page):
             for tit_ax, lns_ax in [("5. ACOMETIDA Y CAÍDA DE TENSIÓN", ult_acometida_lns), ("6. SISTEMA DE PUESTA A TIERRA", ult_tierra_lns)]:
                 if lns_ax:
                     v_rep.controls.append(ft.Card(key=f"anexo_{tit_ax}", content=ft.Container(padding=12, content=ft.Column([
-                        ft.Text(tit_ax, weight=ft.FontWeight.BOLD, size=14, color="#1E3A8A"),
-                        *[ft.Text(x, size=13, color="#0F172A") for x in lns_ax]
+                        ft.Text(tit_ax, weight=ft.FontWeight.BOLD, size=14, color="#60A5FA"),
+                        *[ft.Text(x, size=13, color="#F1F5F9") for x in lns_ax]
                     ], spacing=4))))
             if "cuadros" in estado:
                 estado["cuadros"] = [q for q in estado["cuadros"] if not q[0].startswith(("5. ACOMETIDA", "6. SISTEMA"))]
@@ -395,8 +395,8 @@ def main(page: ft.Page):
         ult_tierra_lns[:] = lns
         pt_res_col.controls = [
             ft.Card(content=ft.Container(padding=12, content=ft.Column([
-                ft.Text("RESULTADO SISTEMA PUESTA A TIERRA", weight=ft.FontWeight.BOLD, size=14, color="#1E3A8A"),
-                *[ft.Text(x, size=13, color="#0F172A") for x in lns]
+                ft.Text("RESULTADO SISTEMA PUESTA A TIERRA", weight=ft.FontWeight.BOLD, size=14, color="#60A5FA"),
+                *[ft.Text(x, size=13, color="#F1F5F9") for x in lns]
             ], spacing=5)))
         ]
         page.update()
@@ -457,8 +457,8 @@ def main(page: ft.Page):
         cond_res_col.controls = []
         page.update()
         cond_res_col.controls = [ft.Card(content=ft.Container(padding=12, content=ft.Column([
-            ft.Text("RESULTADO TUBERÍA CONDUIT (NEC 40%)", weight=ft.FontWeight.BOLD, size=14, color="#1E3A8A"),
-            *[ft.Text(x, size=13, color="#0F172A") for x in lns]
+            ft.Text("RESULTADO TUBERÍA CONDUIT (NEC 40%)", weight=ft.FontWeight.BOLD, size=14, color="#60A5FA"),
+            *[ft.Text(x, size=13, color="#F1F5F9") for x in lns]
         ], spacing=4)))]
         page.update()
 
@@ -472,8 +472,8 @@ def main(page: ft.Page):
         bal_res_col.controls = []
         page.update()
         bal_res_col.controls = [ft.Card(content=ft.Container(padding=12, content=ft.Column([
-            ft.Text("RESULTADO BALANCEO DE FASES (L1 / L2)", weight=ft.FontWeight.BOLD, size=14, color="#1E3A8A"),
-            *[ft.Text(x, size=13, color="#0F172A") for x in lns]
+            ft.Text("RESULTADO BALANCEO DE FASES (L1 / L2)", weight=ft.FontWeight.BOLD, size=14, color="#60A5FA"),
+            *[ft.Text(x, size=13, color="#F1F5F9") for x in lns]
         ], spacing=4)))]
         page.update()
 
@@ -621,7 +621,7 @@ def main(page: ft.Page):
                 )
             )
             if idx == 5:
-                menu_col.controls.append(ft.Divider(height=12, color="#334155" if osc else "#E2E8F0"))
+                menu_col.controls.append(ft.Divider(height=12, color="#CBD5E1" if osc else "#E2E8F0"))
 
     overlay_drawer = ft.GestureDetector(
         visible=False,
