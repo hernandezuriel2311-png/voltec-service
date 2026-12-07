@@ -34,10 +34,10 @@ def _slug_nombre_archivo(texto):
     return base[:30] or "cliente"
 
 def obtener_carpeta_pdf():
+    base_app = Path(__file__).resolve().parent
     rutas_candidatas = [
-        Path("/storage/emulated/0/Documents/Calculos_Electricos_PDF"),
+        base_app / "reportes_pdf",
         Path.home() / "Documents" / "Calculos_Electricos_PDF",
-        Path(__file__).resolve().parent / "Calculos_Electricos_PDF",
     ]
     for ruta in rutas_candidatas:
         try:
@@ -56,7 +56,7 @@ def buscar_plantilla_pdf():
         "hoja_membretada_voltec_service.pdf", "plantilla_voltec.pdf",
     ]
     carpetas_busqueda = [
-        obtener_carpeta_pdf(), carpeta_actual,
+        carpeta_actual, carpeta_actual / "assets", obtener_carpeta_pdf(),
         Path("/storage/emulated/0/Documents"),
         Path("/storage/emulated/0/Download"),
         Path("/storage/emulated/0/Downloads"),

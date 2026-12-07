@@ -548,13 +548,38 @@ def main(page: ft.Page):
     def cerrar_drawer(_e=None):
         overlay_drawer.visible = False
         panel_drawer.left = -290
+        _sync_back_stack()
         page.update()
 
     def abrir_drawer(_e=None):
         render_menu()
         overlay_drawer.visible = True
         panel_drawer.left = 0
+        _sync_back_stack()
         page.update()
+
+    def _sync_back_stack():
+        abierto = bool(overlay_drawer.visible)
+        en_subvista = (sel_menu[0] != 0)
+        if abierto or en_subvista:
+            if len(page.views) < 2:
+                page.views.append(ft.View(route="/sub", controls=[]))
+        else:
+            while len(page.views) > 1:
+                page.views.pop()
+
+    def _on_view_pop(e):
+        if overlay_drawer.visible:
+            cerrar_drawer()
+            _sync_back_stack()
+            page.update()
+            return
+        if sel_menu[0] != 0:
+            elegir_opcion(0)
+            return
+        page.window.close()
+
+    page.on_view_pop = _on_view_pop
 
     def elegir_opcion(idx):
         sel_menu[0] = idx
@@ -565,6 +590,7 @@ def main(page: ft.Page):
         actualizar_contraste(bool(sw_oscuro.value))
         tema_box.visible = (idx == 6)
         cerrar_drawer()
+        _sync_back_stack()
 
     def ver_datos(_e=None): elegir_opcion(1)
     def ver_rep(_e=None): elegir_opcion(2)
@@ -646,6 +672,6 @@ def main(page: ft.Page):
     page.scroll = None
     cuerpo_scroll = ft.Container(padding=ft.Padding(16, 10, 16, 36), expand=True, content=ft.Column([barra_sup, vista_actual], scroll=ft.ScrollMode.AUTO, expand=True))
     page.padding = 0
-    page.add(ft.Stack([cuerpo_scroll, overlay_drawer, panel_drawer], expand=True))
+    page.add(ft.SafeArea(ft.Stack([cuerpo_scroll, overlay_drawer, panel_drawer], expand=True), expand=True))
 
 ft.run(main, assets_dir="assets", view=ft.AppView.WEB_BROWSER, port=8552)
