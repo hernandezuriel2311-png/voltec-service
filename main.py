@@ -558,28 +558,32 @@ def main(page: ft.Page):
         _sync_back_stack()
         page.update()
 
+    _en_back = [False]
+
     def _sync_back_stack():
+        if _en_back[0]:
+            return
         abierto = bool(overlay_drawer.visible)
         en_subvista = (sel_menu[0] != 0)
-        if abierto or en_subvista:
-            if len(page.views) < 2:
-                page.views.append(ft.View(route="/sub", controls=[]))
-        else:
-            while len(page.views) > 1:
-                page.views.pop()
+        destino = "/drawer" if abierto else (f"/v{sel_menu[0]}" if en_subvista else "/")
+        if page.route != destino:
+            page.go(destino)
 
-    def _on_view_pop(e):
-        if overlay_drawer.visible:
-            cerrar_drawer()
-            _sync_back_stack()
-            page.update()
-            return
-        if sel_menu[0] != 0:
-            elegir_opcion(0)
-            return
-        page.window.close()
+    def _on_route_change(e):
+        if page.route == "/":
+            _en_back[0] = True
+            try:
+                if overlay_drawer.visible:
+                    cerrar_drawer()
+                    if sel_menu[0] != 0:
+                        page.go(f"/v{sel_menu[0]}")
+                    page.update()
+                elif sel_menu[0] != 0:
+                    elegir_opcion(0)
+            finally:
+                _en_back[0] = False
 
-    page.on_view_pop = _on_view_pop
+    page.on_route_change = _on_route_change
 
     def elegir_opcion(idx):
         sel_menu[0] = idx
