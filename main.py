@@ -558,32 +558,28 @@ def main(page: ft.Page):
         _sync_back_stack()
         page.update()
 
-    _en_back = [False]
-
     def _sync_back_stack():
-        if _en_back[0]:
-            return
         abierto = bool(overlay_drawer.visible)
         en_subvista = (sel_menu[0] != 0)
-        destino = "/drawer" if abierto else (f"/v{sel_menu[0]}" if en_subvista else "/")
-        if page.route != destino:
-            page.run_task(page.push_route, destino)
+        if abierto or en_subvista:
+            if len(page.views) == 1:
+                page.views[0].controls.clear()
+                page.views.append(ft.View(route="/sub", controls=[raiz_ui], padding=0))
+        else:
+            if len(page.views) > 1:
+                page.views.pop()
+                page.views[0].controls = [raiz_ui]
 
-    def _on_route_change(e):
-        if page.route == "/":
-            _en_back[0] = True
-            try:
-                if overlay_drawer.visible:
-                    cerrar_drawer()
-                    if sel_menu[0] != 0:
-                        page.run_task(page.push_route, f"/v{sel_menu[0]}")
-                    page.update()
-                elif sel_menu[0] != 0:
-                    elegir_opcion(0)
-            finally:
-                _en_back[0] = False
+    def _on_view_pop(e):
+        if overlay_drawer.visible:
+            cerrar_drawer()
+            page.update()
+            return
+        if sel_menu[0] != 0:
+            elegir_opcion(0)
+            return
 
-    page.on_route_change = _on_route_change
+    page.on_view_pop = _on_view_pop
 
     def elegir_opcion(idx):
         sel_menu[0] = idx
@@ -676,6 +672,8 @@ def main(page: ft.Page):
     page.scroll = None
     cuerpo_scroll = ft.Container(padding=ft.Padding(16, 10, 16, 36), expand=True, content=ft.Column([barra_sup, vista_actual], scroll=ft.ScrollMode.AUTO, expand=True))
     page.padding = 0
-    page.add(ft.SafeArea(ft.Stack([cuerpo_scroll, overlay_drawer, panel_drawer], expand=True), expand=True))
+    raiz_ui = ft.SafeArea(ft.Stack([cuerpo_scroll, overlay_drawer, panel_drawer], expand=True), expand=True)
+    page.views[0].padding = 0
+    page.add(raiz_ui)
 
 ft.run(main, assets_dir="assets", view=ft.AppView.WEB_BROWSER, port=8552)
