@@ -567,7 +567,7 @@ def main(page: ft.Page):
         en_subvista = (sel_menu[0] != 0)
         destino = "/drawer" if abierto else (f"/v{sel_menu[0]}" if en_subvista else "/")
         if page.route != destino:
-            page.go(destino)
+            page.run_task(page.push_route, destino)
 
     def _on_route_change(e):
         if page.route == "/":
@@ -576,7 +576,7 @@ def main(page: ft.Page):
                 if overlay_drawer.visible:
                     cerrar_drawer()
                     if sel_menu[0] != 0:
-                        page.go(f"/v{sel_menu[0]}")
+                        page.run_task(page.push_route, f"/v{sel_menu[0]}")
                     page.update()
                 elif sel_menu[0] != 0:
                     elegir_opcion(0)
